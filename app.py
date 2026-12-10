@@ -26,7 +26,7 @@ SIMULATION = 50
 ANNUALIZATION_FACTOR = 1
 GAMMA_MIN = -3
 GAMMA_MAX = 3
-LAMBDA_DURATION = 0.0
+LAMBDA_DURATION = 1.0
 SIM = 100
 
 MIN_WEIGHT = 0.0
@@ -68,7 +68,7 @@ DEFAULT_ASSETS = pd.DataFrame({
         "Govies USD (Unh)",
         "Corporate IG USD (Unh)",
         "Corporate Hybrids",
-        "Financials Capital Structure",
+        "Financials Capital Structure (Snr, Snr NP, LT2, AT1)",
         "CLOs",
         "Equity High Dividend",
         "Long Term Equity Investments (Public + Private)"],
