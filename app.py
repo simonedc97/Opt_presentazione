@@ -62,10 +62,25 @@ plt.rcParams.update({
 # %% DEFAULT INPUTS
 
 DEFAULT_ASSETS = pd.DataFrame({
-    "Asset": [""],
-    "Expected Return (%)": [0.0],
-    "SCR Market (%)": [0.0],
-    "Duration": [0.0]
+    "Asset": ["Govies",
+        "Corporate IG",
+        "Corporate HY",
+        "Govies USD (Unh)",
+        "Corporate IG USD (Unh)",
+        "Corporate Hybrids",
+        "Financials Capital Structure",
+        "CLOs",
+        "Equity High Dividend",
+        "Long Term Equity Investments (Public + Private)"],
+    "Expected Return (%)": [
+        3.69, 4.13, 5.72, 5.05, 5.98,
+        4.9, 6, 3.89, 4.5, 10],
+    "SCR Market (%)": [
+        0.000001, 13.5, 18.5, 25, 28,
+        16, 30.2, 11, 46, 22],
+    "Duration": [
+        6.62, 4.39, 3.07, 5.63, 6.4,
+        7, 4.81, 0.14, 0.01, 0.01]
 })
 
 
@@ -1007,10 +1022,18 @@ with st.sidebar:
 
 st.subheader("Correlation matrix")
 
-default_corr = np.full(
-    (n_assets, n_assets),
-    0.0
-)
+default_corr = np.array([
+    [1.00, 0.75, 0.50, 0.01, 0.01, 0.50, 0.50, 0.50, 0.01, 0.01],
+    [0.75, 1.00, 0.75, 0.01, 0.75, 0.75, 0.75, 0.50, 0.50, 0.50],
+    [0.50, 0.75, 1.00, 0.01, 0.50, 0.75, 0.75, 0.50, 0.50, 0.50],
+    [0.01, 0.01, 0.01, 1.00, 0.75, 0.01, 0.01, 0.01, 0.01, 0.01],
+    [0.01, 0.75, 0.50, 0.75, 1.00, 0.50, 0.50, 0.50, 0.50, 0.50],
+    [0.50, 0.75, 0.75, 0.01, 0.50, 1.00, 0.75, 0.50, 0.50, 0.50],
+    [0.50, 0.75, 0.75, 0.01, 0.50, 0.75, 1.00, 0.50, 0.50, 0.50],
+    [0.50, 0.50, 0.50, 0.01, 0.50, 0.50, 0.50, 1.00, 0.50, 0.50],
+    [0.01, 0.50, 0.50, 0.01, 0.50, 0.50, 0.50, 0.50, 1.00, 0.50],
+    [0.01, 0.50, 0.50, 0.01, 0.50, 0.50, 0.50, 0.50, 0.50, 1.00]
+])
 
 np.fill_diagonal(default_corr, 1.0)
 
